@@ -43,6 +43,27 @@ function attachPropsToRenderer(renderer: LitElementRenderer, props: VNodeProps):
   return renderer;
 }
 
+/**
+ * The attributes the element set on itself while it connected: the properties it reflects, and
+ * the ARIA attributes Lit SSR writes for its ElementInternals. The ones Vue passed are left out:
+ * Vue renders those.
+ */
+export function attributesSetByElement(element: Element, vueAttributes: Record<string, unknown>) {
+  const passedByVue = new Set(Object.keys(vueAttributes).map((name) => name.toLowerCase()));
+  const attributes: Record<string, string> = {};
+
+  for (const { name, value } of Array.from(element.attributes)) {
+    // `hydrate-internals-role` makes Lit remove `role` when it hydrates: not a role the page set.
+    const describedAttribute = name.replace(/^hydrate-internals-/, "");
+
+    if (!passedByVue.has(describedAttribute)) {
+      attributes[name] = value;
+    }
+  }
+
+  return attributes;
+}
+
 type PushFn = Parameters<typeof ssrRenderVNode>[0];
 type SSRBufferItem = Parameters<PushFn>[0];
 

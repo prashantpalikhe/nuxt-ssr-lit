@@ -79,6 +79,21 @@ describe("ssr", async () => {
     );
   });
 
+  it("renders the attributes an element sets on itself", async () => {
+    const html = await $fetch("/attributes-set-by-element");
+    expect(html).toContain(
+      '<my-badge id="default" role="status" hydrate-internals-role="status" tone="neutral" defer-hydration="true">'
+    );
+    expect(html).toContain(
+      '<my-badge id="alert" tone="alert" role="status" hydrate-internals-role="status" defer-hydration="true">'
+    );
+  });
+
+  it("keeps an attribute the page set over the one the element sets", async () => {
+    const html = await $fetch("/attributes-set-by-element");
+    expect(html).toContain('<my-badge id="note" role="note" tone="neutral" defer-hydration="true">');
+  });
+
   it("renders element with child that should defer hydration", async () => {
     const html = await $fetch("/simple-parent");
     expect(html).toContain("<simple-child defer-hydration>");

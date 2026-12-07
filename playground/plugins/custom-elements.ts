@@ -7,5 +7,6 @@ import "@/wc/simple-parent";
 import "@/wc/my-nested";
 import "@/wc/my-list";
 import "@/wc/my-failing-element";
+import "@/wc/my-badge";
 
 export default defineNuxtPlugin(() => {});
