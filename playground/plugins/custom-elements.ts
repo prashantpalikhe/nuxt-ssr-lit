@@ -8,5 +8,6 @@ import "@/wc/my-nested";
 import "@/wc/my-list";
 import "@/wc/my-failing-element";
 import "@/wc/my-badge";
+import "@/wc/my-tabs";
 
 export default defineNuxtPlugin(() => {});

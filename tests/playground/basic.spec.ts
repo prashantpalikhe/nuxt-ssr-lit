@@ -94,6 +94,11 @@ describe("ssr", async () => {
     expect(html).toContain('<my-badge id="note" role="note" tone="neutral" defer-hydration="true">');
   });
 
+  it("keeps the value of an attribute Vue would render as a boolean", async () => {
+    const html = await $fetch("/attributes-set-by-element");
+    expect(html).toContain('<my-tabs selected="first" defer-hydration="true">');
+  });
+
   it("renders element with child that should defer hydration", async () => {
     const html = await $fetch("/simple-parent");
     expect(html).toContain("<simple-child defer-hydration>");

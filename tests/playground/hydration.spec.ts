@@ -56,6 +56,7 @@ describe("hydration", async () => {
     expect(await page.locator("#default").getAttribute("tone")).toBe("neutral");
     expect(await page.locator("#alert").getAttribute("tone")).toBe("alert");
     expect(await page.locator("#note").getAttribute("role")).toBe("note");
+    expect(await page.locator("my-tabs").getAttribute("selected")).toBe("first");
     expect(errors).toEqual([]);
   });
 

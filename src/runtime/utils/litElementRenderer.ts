@@ -2,6 +2,7 @@ import type { VNodeProps } from "vue";
 import { LitElementRenderer } from "@lit-labs/ssr/lib/lit-element-renderer.js";
 import { getCustomElementConstructor, isCustomElementTag } from "./customElements";
 import type { Thunk, ThunkedRenderResult } from "@lit-labs/ssr/lib/render-result";
+import { ssrRenderAttr } from "@vue/server-renderer";
 import type { ssrRenderVNode } from "@vue/server-renderer";
 
 export function createLitElementRenderer(tagName: string, props: VNodeProps): LitElementRenderer | null {
@@ -44,20 +45,22 @@ function attachPropsToRenderer(renderer: LitElementRenderer, props: VNodeProps):
 }
 
 /**
- * The attributes the element set on itself while it connected: the properties it reflects, and
- * the ARIA attributes Lit SSR writes for its ElementInternals. The ones Vue passed are left out:
- * Vue renders those.
+ * Renders the attributes the element set on itself while it connected: the properties it reflects,
+ * and the ARIA attributes Lit SSR writes for its ElementInternals. The ones Vue passed are left
+ * out: Vue renders those.
  */
-export function attributesSetByElement(element: Element, vueAttributes: Record<string, unknown>) {
+export function renderAttributesSetByElement(element: Element, vueAttributes: Record<string, unknown>) {
+  // Lowercase, as the renderer stored them: `onClick` is on the element as `onclick`.
   const passedByVue = new Set(Object.keys(vueAttributes).map((name) => name.toLowerCase()));
-  const attributes: Record<string, string> = {};
+  let attributes = "";
 
   for (const { name, value } of Array.from(element.attributes)) {
     // `hydrate-internals-role` makes Lit remove `role` when it hydrates: not a role the page set.
     const describedAttribute = name.replace(/^hydrate-internals-/, "");
 
     if (!passedByVue.has(describedAttribute)) {
-      attributes[name] = value;
+      // Not with `ssrRenderAttrs`: it would write `selected="first"` as `selected`, a boolean.
+      attributes += ssrRenderAttr(name, value);
     }
   }
 
