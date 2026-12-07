@@ -99,6 +99,11 @@ describe("ssr", async () => {
     expect(html).toContain('<my-tabs selected="first" defer-hydration="true">');
   });
 
+  it("does not render the event listeners of an element as attributes", async () => {
+    const html = await $fetch("/with-vue-bindings");
+    expect(html).toContain('<my-element name="foo" defer-hydration="true">');
+  });
+
   it("renders element with child that should defer hydration", async () => {
     const html = await $fetch("/simple-parent");
     expect(html).toContain("<simple-child defer-hydration>");
