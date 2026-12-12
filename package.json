@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@lit-labs/ssr": "^4.1.0",
+    "@lit-labs/ssr-client": "^1.1.7",
     "@nuxt/kit": "^4.2.0",
     "@vue/compiler-core": "^3.5.13",
     "@vue/compiler-sfc": "^3.5.13",
