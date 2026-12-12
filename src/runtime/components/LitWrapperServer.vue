@@ -3,7 +3,7 @@ import { defineComponent, ssrUtils, mergeProps } from "vue";
 import type { ComponentInternalInstance } from "vue";
 import { ssrRenderVNode, ssrRenderAttrs } from "@vue/server-renderer";
 import { LitElementRenderer } from "@lit-labs/ssr/lib/lit-element-renderer.js";
-import { createLitElementRenderer, realize } from "../utils/litElementRenderer";
+import { createLitElementRenderer, realize, renderAttributesSetByElement } from "../utils/litElementRenderer";
 
 type PushFn = Parameters<typeof ssrRenderVNode>[0];
 
@@ -27,7 +27,8 @@ export default defineComponent({
     try {
       renderer.connectedCallback();
 
-      const attributes = ssrRenderAttrs(mergeProps(litElementVNodeProps, litWrapperAttrs));
+      const vueAttributes = mergeProps(litElementVNodeProps, litWrapperAttrs);
+      const attributes = ssrRenderAttrs(vueAttributes) + renderAttributesSetByElement(renderer.element, vueAttributes);
 
       // The shadow root options the element declares have to be written to the declarative shadow
       // root: `delegatesFocus` cannot be recovered on the client, since `createRenderRoot` adopts

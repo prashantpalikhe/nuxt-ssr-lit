@@ -47,6 +47,19 @@ describe("hydration", async () => {
     expect(await page.locator("my-list").evaluate((list: MyList) => list.items.count)).toBe(2);
   });
 
+  it("keeps the attributes an element sets on itself, and a role the page set", async () => {
+    const errors: string[] = [];
+    page = await createPage();
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(url("/attributes-set-by-element"));
+    await waitForHydration();
+    expect(await page.locator("#default").getAttribute("tone")).toBe("neutral");
+    expect(await page.locator("#alert").getAttribute("tone")).toBe("alert");
+    expect(await page.locator("#note").getAttribute("role")).toBe("note");
+    expect(await page.locator("my-tabs").getAttribute("selected")).toBe("first");
+    expect(errors).toEqual([]);
+  });
+
   it("keeps the page working when an element throws while hydrating, and reports the error", async () => {
     const errors: string[] = [];
     page = await createPage();
