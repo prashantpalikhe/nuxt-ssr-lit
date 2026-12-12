@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/prashantpalikhe/nuxt-ssr-lit/compare/v2.0.0...v2.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* declare @lit-labs/ssr-client as a dependency ([#200](https://github.com/prashantpalikhe/nuxt-ssr-lit/issues/200)) ([39cad70](https://github.com/prashantpalikhe/nuxt-ssr-lit/commit/39cad70be69f019263e4843d4742ed240ff27cec))
+* hydrate elements when Vue's Options API is turned off ([#199](https://github.com/prashantpalikhe/nuxt-ssr-lit/issues/199)) ([24bd116](https://github.com/prashantpalikhe/nuxt-ssr-lit/commit/24bd116ee02122c557aa3b7d5ce04ea65e319738))
+
 ## [2.0.0](https://github.com/prashantpalikhe/nuxt-ssr-lit/compare/v1.7.0...v2.0.0) (2026-11-10)
 
 
